@@ -5,7 +5,8 @@
 {% block title %}{{ title }}{% endblock %}
 
 {% block page_content %}
-<div class="container mt-4" style="max-width: 1200px;">
+<div id="cg-labels-app">
+<div class="cg-labels-inner">
     <div class="row">
         <div class="col-md-12">
             <h1 class="mb-4">Label Creator</h1>
@@ -224,33 +225,34 @@
         </div>
     </footer>
 </div>
+</div>
 
 {% block style %}
 <style>
-.upload-area {
+#cg-labels-app .upload-area {
     transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
-.upload-area:hover {
+#cg-labels-app .upload-area:hover {
     background-color: #e9ecef !important;
 }
-.upload-area.drag-over {
+#cg-labels-app .upload-area.drag-over {
     background-color: #dbeafe !important;
     border-color: #0d6efd !important;
     box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.25);
 }
-#itemSearchResults .list-group-item {
+#cg-labels-app #itemSearchResults .list-group-item {
     cursor: pointer;
 }
-#itemSearchResults .list-group-item:hover {
+#cg-labels-app #itemSearchResults .list-group-item:hover {
     background-color: #e9ecef;
 }
-.card {
+#cg-labels-app .card {
     box-shadow: 0 1px 3px rgba(0,0,0,0.12);
     border: 1px solid #e8e9ea;
 }
 
 /* Editable input styling */
-.price-input, .quantity-input {
+#cg-labels-app .price-input, #cg-labels-app .quantity-input {
     background-color: white !important;
     border: 1px solid black !important;
     border-radius: 3px;
@@ -258,7 +260,7 @@
 }
 
 /* Make $ symbol blend with the row */
-.input-group-text {
+#cg-labels-app .input-group-text {
     background-color: transparent !important;
     border: none !important;
     padding-left: 0;
@@ -266,18 +268,18 @@
     color: inherit;
 }
 
-.input-group {
+#cg-labels-app .input-group {
     border: none !important;
     background: transparent !important;
 }
 
 /* Remove Bootstrap's input-group borders */
-.input-group > .form-control {
+#cg-labels-app .input-group > .form-control {
     border-radius: 3px !important;
 }
 
 /* SKU column word wrapping - break on hyphens and word boundaries */
-#previewTable tbody td:nth-child(3) {
+#cg-labels-app #previewTable tbody td:nth-child(3) {
     overflow-wrap: anywhere;
     word-break: normal;
     white-space: normal;
@@ -286,43 +288,43 @@
 }
 
 /* Label preview cell styling */
-.label-preview-cell {
+#cg-labels-app .label-preview-cell {
     text-align: center;
     vertical-align: middle;
     padding: 8px !important;
 }
 
-.label-preview-cell img {
+#cg-labels-app .label-preview-cell img {
     display: inline-block;
     object-fit: contain;
 }
 
 /* Single label preview styling */
-#singleLabelPreview {
+#cg-labels-app #singleLabelPreview {
     min-width: 120px;
     min-height: 120px;
     max-width: 200px;
 }
 
-#singleLabelPreview img {
+#cg-labels-app #singleLabelPreview img {
     max-width: 150px;
     max-height: 150px;
     object-fit: contain;
 }
 
-#singleLabelPreview.loading {
+#cg-labels-app #singleLabelPreview.loading {
     opacity: 0.6;
 }
 
 /* Page preview modal styling */
-#pagePreviewContent img {
+#cg-labels-app #pagePreviewContent img {
     max-width: 100%;
     height: auto;
     border: 1px solid #ddd;
     border-radius: 4px;
 }
 
-#pagePreviewContent .error-state {
+#cg-labels-app #pagePreviewContent .error-state {
     color: #dc3545;
     padding: 20px;
 }
@@ -336,6 +338,77 @@ footer .subscribe-footer,
 .web-footer form,
 [data-section="newsletter"] {
     display: none !important;
+}
+
+#cg-labels-app {
+    width: 100%;
+    max-width: 1200px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 8px 0 24px;
+    text-align: left;
+    box-sizing: border-box;
+}
+#cg-labels-app .cg-labels-inner,
+#cg-labels-app .row > [class*="col-"] {
+    min-width: 0;
+}
+#cg-labels-app h1 {
+    overflow-wrap: anywhere;
+}
+#cg-labels-app code {
+    overflow-wrap: anywhere;
+}
+#cg-labels-app .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+#cg-labels-app #generateBtn,
+#cg-labels-app #startOverBtn {
+    margin-bottom: 6px;
+}
+@media (max-width: 767.98px) {
+    #cg-labels-app {
+        padding-top: 0;
+    }
+    #cg-labels-app .card-body {
+        padding: 14px;
+    }
+    #cg-labels-app .upload-area {
+        padding: 20px 12px !important;
+    }
+    #cg-labels-app h1 {
+        font-size: 1.75rem;
+    }
+    #cg-labels-app #singleLabelPreviewSection > div > .d-flex {
+        flex-wrap: wrap;
+    }
+    #cg-labels-app #previewTable {
+        min-width: 640px;
+    }
+}
+
+#cg-labels-app #labelType {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+#cg-labels-app #itemSearch {
+    min-width: 0;
+}
+#cg-labels-app #previewSection > div > .card > .card-body > .row > div {
+    min-width: 0;
+}
+@media (max-width: 767.98px) {
+    #cg-labels-app #previewSection .col-md-4 {
+        margin-bottom: 10px;
+    }
+    #cg-labels-app #itemSearchStatus {
+        overflow-wrap: anywhere;
+    }
 }
 </style>
 {% endblock %}

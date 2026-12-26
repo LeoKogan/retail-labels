@@ -10,5 +10,7 @@ def get_context(context):
         raise frappe.Redirect
 
     context.title = "Label Creator"
+    context.show_sidebar = 1
+    context.website_sidebar = "Employee Side Bar"
 
     return context
