@@ -6,7 +6,7 @@ from frappe import _
 from frappe.model.document import Document
 
 # Standard portrait page sizes in millimeters (width, height). Keep in sync
-# with the PAGE_SIZES map in gift_certificate_type.js.
+# with the PAGE_SIZES map in retail_gift_certificate_type.js.
 PAGE_SIZES = {
 	"A4": (210, 297),
 	"A5": (148, 210),

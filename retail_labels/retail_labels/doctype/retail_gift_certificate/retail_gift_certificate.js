@@ -1,7 +1,7 @@
 // Copyright (c) 2026, Your Company and contributors
 // For license information, please see license.txt
 
-frappe.ui.form.on('Gift Certificate', {
+frappe.ui.form.on('Retail Gift Certificate', {
 	validate: function(frm) {
 		// Only run for new local docs or if code is empty
 		if (frm.doc.__islocal || !frm.doc.certificate_code) {
