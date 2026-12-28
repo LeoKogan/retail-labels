@@ -154,7 +154,7 @@ def _register(gift_certificate, first_name, last_name, email, phone_number):
 			"status": "error",
 			"message": _(
 				"Your details were saved, but we couldn't activate your gift card. "
-				"Please contact us at shop@craftedgoods.ca so we can sort this out for you."
+				"Please contact us at the store so we can sort this out for you."
 			),
 		}
 

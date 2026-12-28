@@ -250,7 +250,7 @@
    "fieldname": "qr_redeem_base_url",
    "fieldtype": "Data",
    "label": "Redeem URL Base",
-   "default": "https://erp.craftedgoods.ca/gift-certificate-redeem?code=",
+   "default": "/gift-certificate-redeem?code=",
    "description": "The certificate code is appended to this URL and encoded into the QR code",
    "depends_on": "eval:doc.show_qr_code"
   },
@@ -372,28 +372,28 @@
    "fieldname": "website_label",
    "fieldtype": "Data",
    "label": "Website Label",
-   "default": "craftedgoods.ca",
+   "default": "",
    "depends_on": "eval:doc.show_footer_links"
   },
   {
    "fieldname": "website_url",
    "fieldtype": "Data",
    "label": "Website URL",
-   "default": "https://craftedgoods.ca",
+   "default": "",
    "depends_on": "eval:doc.show_footer_links"
   },
   {
    "fieldname": "social_label",
    "fieldtype": "Data",
    "label": "Social Label",
-   "default": "crafted.shop",
+   "default": "",
    "depends_on": "eval:doc.show_footer_links"
   },
   {
    "fieldname": "social_url",
    "fieldtype": "Data",
    "label": "Social URL",
-   "default": "https://instagram.com/crafted.shop",
+   "default": "",
    "depends_on": "eval:doc.show_footer_links",
    "description": "When set, a small scannable QR code linking here is printed next to the social handle"
   },

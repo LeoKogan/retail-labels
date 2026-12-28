@@ -65,7 +65,7 @@
     <div class="card-box">
         <!-- Logo Section -->
         <div class="text-center mb-4">
-            <img id="dynamic-app-logo" src="https://erp.craftedgoods.ca/files/Crafted%20Logo-HighQuality.jpg" alt="CRAFTED" class="brand-logo mb-2" />
+            <img id="dynamic-app-logo" src="/assets/retail_labels/images/logo.png" alt="Gift Certificate" class="brand-logo mb-2" onerror="this.style.display='none'" />
         </div>
 
         <!-- Certificate Code Header -->
@@ -176,7 +176,7 @@
             codeDisplay.classList.add('text-danger');
             codeSubtitle.innerText = 'Validation failed';
             msg.className = 'mt-3 alert alert-danger text-center';
-            msg.innerHTML = formatMailtoLinks('Network error during validation. Please contact shop@craftedgoods.ca');
+            msg.innerHTML = formatMailtoLinks('Network error during validation. Please contact the store');
             msg.classList.remove('d-none');
         });
 
@@ -241,7 +241,7 @@
                 btn.disabled = false;
                 btn.innerText = 'Register & Redeem';
                 msg.className = 'mt-3 alert alert-danger text-center';
-                msg.innerHTML = formatMailtoLinks('Network error. Please try again or contact shop@craftedgoods.ca');
+                msg.innerHTML = formatMailtoLinks('Network error. Please try again or contact the store');
                 msg.classList.remove('d-none');
             });
         });
@@ -264,7 +264,7 @@
         } else if (data.exception) {
             return data.exception.split(':').pop();
         }
-        return 'Failed to process certificate. Please contact shop@craftedgoods.ca';
+        return 'Failed to process certificate. Please contact the store';
     }
 
     if (document.readyState === 'loading') {
