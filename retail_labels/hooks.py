@@ -8,6 +8,15 @@ app_email = "leo@nardo.ca"
 app_license = "MIT"
 app_logo_url = "/assets/retail_labels/images/retail_labels.svg"
 
+add_to_apps_screen = [
+	{
+		"name": "retail_labels",
+		"logo": "/assets/retail_labels/images/retail_labels.svg",
+		"title": "Retail Labels",
+		"route": "/app/labels",
+	}
+]
+
 # Website
 # --------
 
