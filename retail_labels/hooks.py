@@ -241,3 +241,8 @@ fixtures = [
 # auth_hooks = [
 #	"retail_labels.auth.validate"
 # ]
+
+# Help menu link for donations
+help_menu = [
+	{"label": "Support on Ko-fi", "url": "https://ko-fi.com/leonardokogan", "target": "_blank"},
+]
