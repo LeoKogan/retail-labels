@@ -504,7 +504,7 @@ let labelTypesData = {};
 
 function loadLabelTypes() {
     frappe.call({
-        method: 'label_creator.api.labels.get_label_types',
+        method: 'retail_labels.api.labels.get_label_types',
         args: {},
         callback: function(response) {
             if (response.message && response.message.success) {
@@ -583,7 +583,7 @@ function loadSingleLabelPreviewForType(labelTypeName) {
     var samplePrice = (labelConfig && labelConfig.price_sample) ? labelConfig.price_sample : 29.99;
 
     frappe.call({
-        method: 'label_creator.api.labels.preview_single_label',
+        method: 'retail_labels.api.labels.preview_single_label',
         args: {
             label_type: labelTypeName,
             sku: sampleSku,
@@ -653,7 +653,7 @@ function openPagePreviewModal() {
 
     // Load the full page preview
     frappe.call({
-        method: 'label_creator.api.labels.preview_label',
+        method: 'retail_labels.api.labels.preview_label',
         args: {
             label_type_name: labelTypeName
         },
@@ -908,7 +908,7 @@ function sendFilesToServer(filesData, readErrors) {
     }
 
     frappe.call({
-        method: 'label_creator.api.labels.upload_and_process',
+        method: 'retail_labels.api.labels.upload_and_process',
         args: {
             files_json: JSON.stringify(filesData)
         },
@@ -1166,7 +1166,7 @@ function searchErpItems(fromEnter) {
     }
     setSearchStatus('Searching…');
     frappe.call({
-        method: 'label_creator.api.labels.search_items',
+        method: 'retail_labels.api.labels.search_items',
         args: { query: query },
         callback: function(response) {
             if (!response || !response.message) {
@@ -1192,7 +1192,7 @@ function preloadItemsFromQuery() {
     if (!raw) return;
     document.getElementById('loadingSpinner').style.display = 'block';
     frappe.call({
-        method: 'label_creator.api.labels.get_items_for_labels',
+        method: 'retail_labels.api.labels.get_items_for_labels',
         args: { item_codes: raw },
         callback: function(response) {
             document.getElementById('loadingSpinner').style.display = 'none';
@@ -1381,7 +1381,7 @@ function loadSingleLabelPreview(index, sku, productName, price) {
     }
 
     frappe.call({
-        method: 'label_creator.api.labels.preview_single_label',
+        method: 'retail_labels.api.labels.preview_single_label',
         args: {
             label_type: labelType,
             sku: sku,
@@ -1532,7 +1532,7 @@ document.getElementById('generateBtn').addEventListener('click', function() {
     document.getElementById('loadingSpinner').style.display = 'block';
 
     frappe.call({
-        method: 'label_creator.api.labels.generate_labels',
+        method: 'retail_labels.api.labels.generate_labels',
         args: {
             label_type: labelType,
             processed_content_json: JSON.stringify(selectedItems)

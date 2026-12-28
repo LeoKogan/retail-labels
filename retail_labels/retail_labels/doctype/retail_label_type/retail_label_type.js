@@ -301,7 +301,7 @@ function generate_preview(frm) {
 
 	// Call API with just the label type name - it will use the shared config builder
 	frappe.call({
-		method: 'label_creator.api.labels.preview_label',
+		method: 'retail_labels.api.labels.preview_label',
 		args: {
 			label_type_name: frm.doc.name
 		},

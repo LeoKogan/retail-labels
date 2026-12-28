@@ -29,7 +29,7 @@ def _console_log(label, data):
 def activate_gift_certificate(doc):
 	"""
 	Called when a Gift Certificate is redeemed (see
-	label_creator.api.gift_certificate.register_gift_certificate) -
+	retail_labels.api.gift_certificate.register_gift_certificate) -
 	deliberately not on creation, since staff may print and hand out a
 	certificate well before anyone redeems it.
 

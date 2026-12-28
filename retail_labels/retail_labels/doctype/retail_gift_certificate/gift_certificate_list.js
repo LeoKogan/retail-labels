@@ -29,5 +29,5 @@ function bulk_print_gift_certificates(listview) {
 		names: JSON.stringify(names)
 	});
 
-	window.open(`/api/method/label_creator.api.gift_certificate.bulk_print_gift_certificates?${params.toString()}`);
+	window.open(`/api/method/retail_labels.api.gift_certificate.bulk_print_gift_certificates?${params.toString()}`);
 }

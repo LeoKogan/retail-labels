@@ -7,13 +7,13 @@
 // Flow: click Print Labels -> server returns the document's rows (SKU, product,
 // selling price, default qty) -> dialog lets staff edit quantities / prices and
 // pick a Label Type (default: user/site default, else DYMO-30333 | S-14052) ->
-// label_creator.api.print_buttons.generate_from_items builds the PDF with the
+// retail_labels.api.print_buttons.generate_from_items builds the PDF with the
 // existing label engine -> PDF opens in a new tab for printing at 100%.
 
-frappe.provide("label_creator.print_labels");
+frappe.provide("retail_labels.print_labels");
 
 (function () {
-	const API = "label_creator.api.print_buttons";
+	const API = "retail_labels.api.print_buttons";
 
 	// Stock Entry: only receiving and transfers get the button (plan, Stage 2).
 	const STOCK_ENTRY_TYPES = ["Material Receipt", "Material Transfer"];
@@ -150,7 +150,7 @@ frappe.provide("label_creator.print_labels");
 		dialog.show();
 	}
 
-	label_creator.print_labels.open = function (frm) {
+	retail_labels.print_labels.open = function (frm) {
 		frappe.call({
 			method: API + ".get_label_rows_for_doc",
 			args: { doctype: frm.doc.doctype, name: frm.doc.name },
@@ -163,14 +163,14 @@ frappe.provide("label_creator.print_labels");
 		});
 	};
 
-	label_creator.print_labels.add_button = function (frm) {
+	retail_labels.print_labels.add_button = function (frm) {
 		if (frm.is_new()) return;
 		if (frm.doc.doctype === "Stock Entry") {
 			const type = frm.doc.stock_entry_type || frm.doc.purpose;
 			if (STOCK_ENTRY_TYPES.indexOf(type) === -1) return;
 		}
 		frm.add_custom_button(__("Print Labels"), function () {
-			label_creator.print_labels.open(frm);
+			retail_labels.print_labels.open(frm);
 		});
 	};
 
@@ -178,7 +178,7 @@ frappe.provide("label_creator.print_labels");
 		function (doctype) {
 			frappe.ui.form.on(doctype, {
 				refresh: function (frm) {
-					label_creator.print_labels.add_button(frm);
+					retail_labels.print_labels.add_button(frm);
 				},
 			});
 		}

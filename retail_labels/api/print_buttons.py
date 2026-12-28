@@ -6,7 +6,7 @@
 # The buttons themselves live in label_creator/public/js/print_labels_button.js
 # (loaded through doctype_js in hooks.py, so nothing is stored as a UI-only
 # Client Script). This module only reads documents and feeds the existing
-# label_creator PDF engine (label_creator.utils.label_generator.create_labels_pdf),
+# label_creator PDF engine (retail_labels.utils.label_generator.create_labels_pdf),
 # so Dymo labels are printed from the generated PDF at 100% / actual size.
 
 import json

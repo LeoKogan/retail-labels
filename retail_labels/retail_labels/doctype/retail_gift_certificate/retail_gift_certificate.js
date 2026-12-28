@@ -35,7 +35,7 @@ frappe.ui.form.on('Gift Certificate', {
 				// Rendered natively (utils/gift_certificate_pdf.py), not through
 				// Frappe's print/wkhtmltopdf pipeline - see that module's
 				// docstring for why.
-				const url = `/api/method/label_creator.api.gift_certificate.print_gift_certificate_pdf?name=${encodeURIComponent(frm.doc.name)}`;
+				const url = `/api/method/retail_labels.api.gift_certificate.print_gift_certificate_pdf?name=${encodeURIComponent(frm.doc.name)}`;
 				window.open(url);
 			});
 		}
