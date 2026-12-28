@@ -77,7 +77,7 @@
    "in_list_view": 1,
    "in_filter": 1,
    "in_standard_filter": 1,
-   "description": "Current lifecycle status of the Gift Certificate.\n\n• Created – Newly created, not yet activated\n• Activated – Successfully created and available for use\n• Linked – Linked to a customer / partially or fully redeemed\n• Suspended – Temporarily disabled (can be reactivated later)\n• Cancelled – Permanently cancelled and no longer valid\n• Expired – Past the expiration date and no longer usable"
+   "description": "Current lifecycle status of the Gift Certificate.\n\n\u2022 Created \u2013 Newly created, not yet activated\n\u2022 Activated \u2013 Successfully created and available for use\n\u2022 Linked \u2013 Linked to a customer / partially or fully redeemed\n\u2022 Suspended \u2013 Temporarily disabled (can be reactivated later)\n\u2022 Cancelled \u2013 Permanently cancelled and no longer valid\n\u2022 Expired \u2013 Past the expiration date and no longer usable"
   },
   {
    "fieldname": "organization_name",
@@ -185,5 +185,6 @@
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],
- "track_changes": 1
+ "track_changes": 1,
+ "icon": "fa fa-gift"
 }
