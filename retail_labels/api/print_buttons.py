@@ -1,4 +1,4 @@
-# Copyright (c) 2026, Crafted Goods
+# Copyright (c) 2026, Nardo
 # Stage 2 - Print Labels buttons on ordering and receiving documents.
 #
 # Adds one-click "Print Labels" support for Purchase Order, Purchase Receipt,

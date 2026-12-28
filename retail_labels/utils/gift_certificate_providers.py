@@ -81,8 +81,8 @@ def get_provider_credentials(service_name):
 	fully-configured row is found.
 
 	For "Lightspeed", the returned base_url has the API version segment
-	applied, e.g. "https://crafted.retail.lightspeed.app/api/2026-07" (or
-	the legacy "https://crafted.retail.lightspeed.app/api/2.0" - both are
+	applied, e.g. "https://example.retail.lightspeed.app/api/2026-07" (or
+	the legacy "https://example.retail.lightspeed.app/api/2.0" - both are
 	accepted by Lightspeed). The version comes from the API Key Detail
 	row's own `api_version` field when that field is present and filled in
 	(e.g. "2026-07" or "2.0"); otherwise it must already be the last

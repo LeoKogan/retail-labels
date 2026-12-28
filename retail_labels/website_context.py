@@ -12,4 +12,4 @@ def update_website_context(context):
         context["brand_html"] = "Label Creator"
     elif context.get("brand_html") == "Label Creator":
         # clear pollution if another hook left it
-        context["brand_html"] = context.get("app_name") or "Crafted"
+        context["brand_html"] = context.get("app_name") or "Retail Labels"
