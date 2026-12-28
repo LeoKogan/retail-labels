@@ -41,7 +41,7 @@ LOGO_BOX_H = LOGO_IMG_H + 3 * mm
 
 
 def get_gift_certificate_type(doc):
-	return frappe.get_doc("Gift Certificate Type", doc.gift_certificate_type or "Standard")
+	return frappe.get_doc("Retail Gift Certificate Type", doc.gift_certificate_type or "Standard")
 
 
 def get_assets_dir():
@@ -76,7 +76,7 @@ def generate_bulk_gift_certificate_pdf(names):
 	c = canvas.Canvas(buffer)
 
 	for name in names:
-		doc = frappe.get_doc("Gift Certificate", name)
+		doc = frappe.get_doc("Retail Gift Certificate", name)
 		gc_type = get_gift_certificate_type(doc)
 		_draw_certificate_page(c, doc, gc_type, assets_dir)
 

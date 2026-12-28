@@ -35,7 +35,7 @@
    "fieldname": "gift_certificate_type",
    "fieldtype": "Link",
    "label": "Gift Certificate Type",
-   "options": "Gift Certificate Type",
+   "options": "Retail Gift Certificate Type",
    "default": "Standard",
    "reqd": 1,
    "description": "Controls the page size, colors, QR/barcode placement and text used when printing this certificate"
@@ -152,7 +152,7 @@
  "modified": "2026-08-28 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Retail Labels",
- "name": "Gift Certificate",
+ "name": "Retail Gift Certificate",
  "naming_rule": "By script",
  "owner": "Administrator",
  "permissions": [

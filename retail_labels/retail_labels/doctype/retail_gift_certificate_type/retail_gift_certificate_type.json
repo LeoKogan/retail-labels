@@ -430,7 +430,7 @@
  "modified": "2026-08-28 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Retail Labels",
- "name": "Gift Certificate Type",
+ "name": "Retail Gift Certificate Type",
  "naming_rule": "By fieldname",
  "owner": "Administrator",
  "permissions": [

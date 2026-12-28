@@ -5,11 +5,11 @@ def execute():
 	"""
 	Patch to create the default "Standard" Gift Certificate Type for existing installations
 	"""
-	if frappe.db.exists("Gift Certificate Type", "Standard"):
+	if frappe.db.exists("Retail Gift Certificate Type", "Standard"):
 		return
 
 	doc = frappe.get_doc({
-		"doctype": "Gift Certificate Type",
+		"doctype": "Retail Gift Certificate Type",
 		"gift_certificate_type_name": "Standard",
 		"display_name": "Standard Gift Certificate",
 		"page_size": "A6",
@@ -19,7 +19,7 @@ def execute():
 		"show_dot_pattern": 1,
 		"accent_color_start": "#2dd4bf",
 		"accent_color_end": "#0d9488",
-		"title_text": "Gift Certificate",
+		"title_text": "Retail Gift Certificate",
 		"tagline_text": "A little something meaningful, made with care.",
 		"recipient_label": "Presented to:",
 		"default_recipient_text": "Valued Recipient",

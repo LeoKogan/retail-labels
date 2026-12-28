@@ -161,9 +161,9 @@ def create_default_label_types():
         ]
 
         for label_type_data in default_label_types:
-            if not frappe.db.exists("Label Type", label_type_data["label_type_name"]):
+            if not frappe.db.exists("Retail Label Type", label_type_data["label_type_name"]):
                 doc = frappe.get_doc({
-                    "doctype": "Label Type",
+                    "doctype": "Retail Label Type",
                     **label_type_data
                 })
                 doc.insert(ignore_permissions=True)

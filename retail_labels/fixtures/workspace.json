@@ -14,9 +14,9 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Label Type",
+   "label": "Retail Label Type",
    "link_count": 0,
-   "link_to": "Label Type",
+   "link_to": "Retail Label Type",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -34,9 +34,9 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Gift Certificate",
+   "label": "Retail Gift Certificate",
    "link_count": 0,
-   "link_to": "Gift Certificate",
+   "link_to": "Retail Gift Certificate",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -44,9 +44,9 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Gift Certificate Type",
+   "label": "Retail Gift Certificate Type",
    "link_count": 0,
-   "link_to": "Gift Certificate Type",
+   "link_to": "Retail Gift Certificate Type",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -66,8 +66,8 @@
   {
    "color": "Green",
    "doc_view": "List",
-   "label": "Label Type",
-   "link_to": "Label Type",
+   "label": "Retail Label Type",
+   "link_to": "Retail Label Type",
    "type": "DocType"
   },
   {
@@ -80,8 +80,8 @@
   {
    "color": "Purple",
    "doc_view": "List",
-   "label": "Gift Certificate",
-   "link_to": "Gift Certificate",
+   "label": "Retail Gift Certificate",
+   "link_to": "Retail Gift Certificate",
    "type": "DocType"
   }
  ],

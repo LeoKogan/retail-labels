@@ -4,7 +4,7 @@
 import frappe
 from frappe.model.document import Document
 
-class LabelType(Document):
+class RetailLabelType(Document):
 	def validate(self):
 		"""Validate label type settings"""
 		# Ensure positive dimensions

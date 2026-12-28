@@ -125,15 +125,15 @@ def _default_label_type():
 		FALLBACK_LABEL_TYPE,
 	]
 	for candidate in candidates:
-		if candidate and frappe.db.exists("Label Type", candidate):
+		if candidate and frappe.db.exists("Retail Label Type", candidate):
 			return candidate
-	first = frappe.get_all("Label Type", pluck="name", order_by="label_type_name", limit=1)
+	first = frappe.get_all("Retail Label Type", pluck="name", order_by="label_type_name", limit=1)
 	return first[0] if first else None
 
 
 def _label_type_options():
 	return frappe.get_all(
-		"Label Type",
+		"Retail Label Type",
 		fields=["name", "display_name"],
 		order_by="display_name",
 	)
@@ -207,7 +207,7 @@ def generate_from_items(items_json, label_type, source=None):
 	"""
 	from retail_labels.utils.label_generator import create_labels_pdf
 
-	if not label_type or not frappe.db.exists("Label Type", label_type):
+	if not label_type or not frappe.db.exists("Retail Label Type", label_type):
 		frappe.throw(_("Unknown Label Type: {0}").format(label_type))
 
 	items = json.loads(items_json) if isinstance(items_json, str) else items_json

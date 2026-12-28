@@ -116,7 +116,7 @@ fixtures = [
 	{
 		"dt": "Print Format",
 		"filters": [
-			["name", "=", "Gift Certificate"]
+			["name", "=", "Retail Gift Certificate"]
 		]
 	}
 ]

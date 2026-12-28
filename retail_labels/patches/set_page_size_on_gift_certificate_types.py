@@ -11,11 +11,11 @@ def execute():
 	doesn't match a preset falls back to "Custom" so its existing width/
 	height are left untouched.
 	"""
-	if not frappe.db.table_exists("Gift Certificate Type"):
+	if not frappe.db.table_exists("Retail Gift Certificate Type"):
 		return
 
 	for row in frappe.get_all(
-		"Gift Certificate Type", fields=["name", "page_size", "card_width_mm", "card_height_mm"]
+		"Retail Gift Certificate Type", fields=["name", "page_size", "card_width_mm", "card_height_mm"]
 	):
 		if row.page_size:
 			continue
@@ -29,6 +29,6 @@ def execute():
 			),
 			"Custom",
 		)
-		frappe.db.set_value("Gift Certificate Type", row.name, "page_size", match, update_modified=False)
+		frappe.db.set_value("Retail Gift Certificate Type", row.name, "page_size", match, update_modified=False)
 
 	frappe.db.commit()

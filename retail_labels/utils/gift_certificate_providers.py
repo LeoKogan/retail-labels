@@ -51,7 +51,7 @@ def activate_gift_certificate(doc):
 	if not doc.gift_certificate_type:
 		return True
 
-	provider = frappe.db.get_value("Gift Certificate Type", doc.gift_certificate_type, "provider")
+	provider = frappe.db.get_value("Retail Gift Certificate Type", doc.gift_certificate_type, "provider")
 	handler = PROVIDER_HANDLERS.get(provider)
 	if not handler:
 		return True
@@ -305,8 +305,8 @@ def _upsert_gift_card(doc, gift_card, customer_doc):
 	code (the gift card number), so re-redeeming the same certificate code
 	updates the existing record instead of duplicating it.
 	"""
-	name = frappe.db.exists("Gift Card", doc.certificate_code)
-	card = frappe.get_doc("Gift Card", name) if name else frappe.new_doc("Gift Card")
+	name = frappe.db.exists("Retail Gift Card", doc.certificate_code)
+	card = frappe.get_doc("Retail Gift Card", name) if name else frappe.new_doc("Retail Gift Card")
 
 	card.code = doc.certificate_code
 	card.gift_certificate = doc.name

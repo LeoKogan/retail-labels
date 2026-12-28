@@ -16,7 +16,7 @@ def add_barcode_type_to_existing_label_types():
     """
     try:
         # Get all existing Label Type documents
-        label_types = frappe.get_all("Label Type", fields=["name"])
+        label_types = frappe.get_all("Retail Label Type", fields=["name"])
 
         if not label_types:
             print("No Label Type records found to update")
@@ -27,7 +27,7 @@ def add_barcode_type_to_existing_label_types():
         for lt in label_types:
             try:
                 # Load the full document
-                doc = frappe.get_doc("Label Type", lt.name)
+                doc = frappe.get_doc("Retail Label Type", lt.name)
 
                 # Add barcode_type if missing
                 if not doc.get("barcode_type"):

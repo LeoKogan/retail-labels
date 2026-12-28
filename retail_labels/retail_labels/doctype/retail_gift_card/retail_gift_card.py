@@ -4,5 +4,5 @@
 from frappe.model.document import Document
 
 
-class GiftCard(Document):
+class RetailGiftCard(Document):
 	pass

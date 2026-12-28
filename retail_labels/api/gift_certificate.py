@@ -24,7 +24,7 @@ def print_gift_certificate_pdf(name):
 	label_generator.py draws labels natively rather than through print
 	formats.
 	"""
-	doc = frappe.get_doc("Gift Certificate", name)
+	doc = frappe.get_doc("Retail Gift Certificate", name)
 	doc.check_permission("print")
 
 	pdf_bytes = generate_gift_certificate_pdf(doc)
@@ -48,7 +48,7 @@ def bulk_print_gift_certificates(names):
 		frappe.throw(_("Select at least one Gift Certificate to print."))
 
 	for name in names:
-		frappe.get_doc("Gift Certificate", name).check_permission("print")
+		frappe.get_doc("Retail Gift Certificate", name).check_permission("print")
 
 	pdf_bytes = generate_bulk_gift_certificate_pdf(names)
 
@@ -82,7 +82,7 @@ def register_gift_certificate(action=None, certificate_code=None, first_name=Non
 		frappe.throw(_("Certificate code is required."))
 
 	gift_certificate = frappe.db.get_value(
-		"Gift Certificate",
+		"Retail Gift Certificate",
 		certificate_code,
 		["name", "status", "expiration", "amount", "gift_certificate_type"],
 		as_dict=True,
@@ -104,7 +104,7 @@ def _validate(gift_certificate):
 	app_logo = None
 	if gift_certificate.gift_certificate_type:
 		app_logo = frappe.db.get_value(
-			"Gift Certificate Type", gift_certificate.gift_certificate_type, "logo_url"
+			"Retail Gift Certificate Type", gift_certificate.gift_certificate_type, "logo_url"
 		)
 
 	return {"status": "success", "app_logo": app_logo}
@@ -130,7 +130,7 @@ def _register(gift_certificate, first_name, last_name, email, phone_number):
 
 	customer = _get_or_create_customer(first_name, last_name, email, phone_number)
 
-	doc = frappe.get_doc("Gift Certificate", gift_certificate.name)
+	doc = frappe.get_doc("Retail Gift Certificate", gift_certificate.name)
 	doc.first_name = first_name
 	doc.last_name = last_name
 	doc.email = email

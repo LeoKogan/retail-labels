@@ -9,7 +9,7 @@ CERTIFICATE_CODE_PREFIX = "GC-"
 CERTIFICATE_CODE_RANDOM_LENGTH = 10
 
 
-class GiftCertificate(Document):
+class RetailGiftCertificate(Document):
 	def autoname(self):
 		"""
 		The certificate code doubles as the document's primary key, so it's

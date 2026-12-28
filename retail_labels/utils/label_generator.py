@@ -118,7 +118,7 @@ def get_label_dimensions():
     try:
         # Get all Label Type documents
         label_types_list = frappe.get_all(
-            "Label Type",
+            "Retail Label Type",
             fields=["*"],
             order_by="label_type_name"
         )

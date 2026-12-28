@@ -17,7 +17,7 @@ def update_qr_code_size_fields():
     """
     try:
         # Get all existing Label Type documents
-        label_types = frappe.get_all("Label Type", fields=["name"])
+        label_types = frappe.get_all("Retail Label Type", fields=["name"])
 
         if not label_types:
             print("No Label Type records found to update")
@@ -28,7 +28,7 @@ def update_qr_code_size_fields():
         for lt in label_types:
             try:
                 # Load the full document
-                doc = frappe.get_doc("Label Type", lt.name)
+                doc = frappe.get_doc("Retail Label Type", lt.name)
 
                 # Track if any changes were made
                 modified = False

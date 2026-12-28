@@ -16,7 +16,7 @@ PAGE_SIZES = {
 }
 
 
-class GiftCertificateType(Document):
+class RetailGiftCertificateType(Document):
 	def validate(self):
 		if self.page_size in PAGE_SIZES:
 			self.card_width_mm, self.card_height_mm = PAGE_SIZES[self.page_size]

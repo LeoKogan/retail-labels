@@ -445,7 +445,7 @@ def get_label_types():
     try:
         # Get all Label Type documents
         label_types_list = frappe.get_all(
-            "Label Type",
+            "Retail Label Type",
             fields=["*"],
             order_by="label_type_name"
         )
@@ -537,7 +537,7 @@ def preview_single_label(label_type, sku, product_name, price):
             has_pymupdf = False
 
         # Get label type configuration using shared function
-        label_type_doc = frappe.get_doc("Label Type", label_type)
+        label_type_doc = frappe.get_doc("Retail Label Type", label_type)
         config = build_config_from_label_type(label_type_doc)
 
         # Get label dimensions
@@ -659,7 +659,7 @@ def preview_label(label_type_name=None, label_type_config_json=None):
 
         # Get configuration using shared builder if label_type_name provided
         if label_type_name:
-            label_type_doc = frappe.get_doc("Label Type", label_type_name)
+            label_type_doc = frappe.get_doc("Retail Label Type", label_type_name)
             config = build_config_from_label_type(label_type_doc)
             # Add page layout fields
             config['labels_per_row'] = label_type_doc.labels_per_row
