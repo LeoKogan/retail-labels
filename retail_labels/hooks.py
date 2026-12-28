@@ -6,6 +6,7 @@ app_publisher = "Nardo"
 app_description = "Design professional product labels with QR codes for ERPNext"
 app_email = "leo@nardo.ca"
 app_license = "MIT"
+app_logo_url = "/assets/retail_labels/images/retail_labels.svg"
 
 # Website
 # --------
