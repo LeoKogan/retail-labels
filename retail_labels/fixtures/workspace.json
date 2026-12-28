@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\":\"TgJElP1bSH\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Label Creator</span>\",\"col\":12}},{\"id\":\"jdZ1234abc\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Label Type\",\"col\":3}},{\"id\":\"xyz9876def\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Label Creator\",\"col\":3}},{\"id\":\"gc0001abcd\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Gift Certificate\",\"col\":3}},{\"id\":\"abc1111ghi\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\">Reports & Masters</span>\",\"col\":12}},{\"id\":\"def2222jkl\",\"type\":\"card\",\"data\":{\"card_name\":\"Label Types\",\"col\":4}}]",
+ "content": "[{\"id\":\"TgJElP1bSH\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Label Creator</span>\",\"col\":12}},{\"id\":\"jdZ1234abc\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Retail Label Type\",\"col\":3}},{\"id\":\"xyz9876def\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Label Creator\",\"col\":3}},{\"id\":\"gc0001abcd\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Retail Gift Certificate\",\"col\":3}},{\"id\":\"abc1111ghi\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\">Reports & Masters</span>\",\"col\":12}},{\"id\":\"def2222jkl\",\"type\":\"card\",\"data\":{\"card_name\":\"Retail Label Type\",\"col\":4}}]",
  "creation": "2025-01-14 12:00:00.000000",
  "docstatus": 0,
  "doctype": "Workspace",
@@ -11,6 +11,15 @@
  "is_hidden": 0,
  "label": "Labels",
  "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Retail Label Type",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
   {
    "hidden": 0,
    "is_query_report": 0,
