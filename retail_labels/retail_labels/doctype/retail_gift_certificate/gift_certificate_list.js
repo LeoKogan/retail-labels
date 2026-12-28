@@ -1,7 +1,7 @@
 // Copyright (c) 2026, Your Company and contributors
 // For license information, please see license.txt
 
-frappe.listview_settings['Gift Certificate'] = {
+frappe.listview_settings['Retail Gift Certificate'] = {
 	onload(listview) {
 		listview.page.add_actions_menu_item(
 			__('Bulk Print Certificates'),

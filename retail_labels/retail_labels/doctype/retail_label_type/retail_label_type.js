@@ -1,7 +1,7 @@
 // Copyright (c) 2025, Your Company and contributors
 // For license information, please see license.txt
 
-frappe.ui.form.on('Label Type', {
+frappe.ui.form.on('Retail Label Type', {
 	refresh: function(frm) {
 		// Add custom button to preview label
 		if (!frm.is_new()) {
