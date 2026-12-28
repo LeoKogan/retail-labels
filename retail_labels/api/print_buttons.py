@@ -17,7 +17,7 @@ from datetime import datetime
 import frappe
 from frappe import _
 
-from label_creator.api.labels import _item_display_price
+from retail_labels.api.labels import _item_display_price
 
 # Fallback when neither the user nor the site has a default Label Type.
 FALLBACK_LABEL_TYPE = "DYMO-30333 | S-14052"
@@ -205,7 +205,7 @@ def generate_from_items(items_json, label_type, source=None):
 	a unique name so two users printing at the same time on the same day cannot
 	overwrite each other's PDF (the CSV page names files by date only).
 	"""
-	from label_creator.utils.label_generator import create_labels_pdf
+	from retail_labels.utils.label_generator import create_labels_pdf
 
 	if not label_type or not frappe.db.exists("Label Type", label_type):
 		frappe.throw(_("Unknown Label Type: {0}").format(label_type))

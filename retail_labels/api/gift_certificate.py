@@ -4,11 +4,11 @@ import frappe
 from frappe import _
 from frappe.utils import formatdate, getdate, now_datetime, nowdate, validate_email_address
 
-from label_creator.utils.gift_certificate_pdf import (
+from retail_labels.utils.gift_certificate_pdf import (
 	generate_bulk_gift_certificate_pdf,
 	generate_gift_certificate_pdf,
 )
-from label_creator.utils.gift_certificate_providers import activate_gift_certificate
+from retail_labels.utils.gift_certificate_providers import activate_gift_certificate
 
 
 @frappe.whitelist()

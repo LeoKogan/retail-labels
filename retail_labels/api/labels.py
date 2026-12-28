@@ -409,7 +409,7 @@ def generate_labels(label_type, processed_content_json):
     Generate PDF labels and return file path
     """
     try:
-        from label_creator.utils.label_generator import create_labels_pdf
+        from retail_labels.utils.label_generator import create_labels_pdf
 
         processed_content = json.loads(processed_content_json)
 
@@ -526,7 +526,7 @@ def preview_single_label(label_type, sku, product_name, price):
     try:
         import io
         import base64
-        from label_creator.utils.label_generator import draw_label, build_config_from_label_type
+        from retail_labels.utils.label_generator import draw_label, build_config_from_label_type
         from reportlab.lib.units import inch
 
         # Try to import PyMuPDF for PDF to image conversion
@@ -647,7 +647,7 @@ def preview_label(label_type_name=None, label_type_config_json=None):
     try:
         import io
         import base64
-        from label_creator.utils.label_generator import draw_label, build_config_from_label_type
+        from retail_labels.utils.label_generator import draw_label, build_config_from_label_type
         from reportlab.lib.units import inch
 
         # Try to import PyMuPDF for PDF to image conversion

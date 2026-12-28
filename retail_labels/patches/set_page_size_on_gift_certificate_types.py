@@ -1,6 +1,6 @@
 import frappe
 
-from label_creator.label_creator.doctype.gift_certificate_type.gift_certificate_type import PAGE_SIZES
+from retail_labels.label_creator.doctype.gift_certificate_type.gift_certificate_type import PAGE_SIZES
 
 
 def execute():

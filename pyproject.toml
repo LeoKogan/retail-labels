@@ -3,13 +3,13 @@ requires = ["flit_core >=3.4,<4"]
 build-backend = "flit_core.buildapi"
 
 [project]
-name = "label_creator"
+name = "retail_labels"
 version = "0.0.1"
-description = "Create professional product labels with QR codes for ERPNext"
+description = "Retail Labels: professional product labels with QR codes for ERPNext"
 readme = "README.md"
 license = {text = "MIT"}
 authors = [
-    {name = "Your Company", email = "info@yourcompany.com"}
+    {name = "Leonardo Kogan", email = "leo@nardo.ca"}
 ]
 requires-python = ">=3.10"
 classifiers = [
@@ -37,10 +37,10 @@ frappe = ">=16.0.0,<17.0.0"
 erpnext = ">=16.0.0,<17.0.0"
 
 [project.urls]
-Homepage = "https://github.com/yourusername/label_creator"
-Documentation = "https://github.com/yourusername/label_creator/blob/main/README.md"
-Repository = "https://github.com/yourusername/label_creator"
-Issues = "https://github.com/yourusername/label_creator/issues"
+Homepage = "https://github.com/LeoKogan/labels_creator"
+Documentation = "https://github.com/LeoKogan/labels_creator/blob/main/README.md"
+Repository = "https://github.com/LeoKogan/labels_creator"
+Issues = "https://github.com/LeoKogan/labels_creator/issues"
 
 [tool.black]
 line-length = 99

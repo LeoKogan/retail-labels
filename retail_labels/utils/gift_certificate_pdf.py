@@ -19,7 +19,7 @@ from reportlab.lib.colors import HexColor, white
 from reportlab.lib.units import mm
 from reportlab.pdfgen import canvas
 
-from label_creator.utils.label_generator import draw_aligned_text, wrap_text
+from retail_labels.utils.label_generator import draw_aligned_text, wrap_text
 
 try:
 	import barcode

@@ -1,10 +1,10 @@
 from . import __version__ as app_version
 
-app_name = "label_creator"
-app_title = "Label Creator"
-app_publisher = "Your Company"
+app_name = "retail_labels"
+app_title = "Retail Labels"
+app_publisher = "Nardo"
 app_description = "Design professional product labels with QR codes for ERPNext"
-app_email = "info@yourcompany.com"
+app_email = "leo@nardo.ca"
 app_license = "MIT"
 
 # Website
@@ -12,7 +12,7 @@ app_license = "MIT"
 
 # Do NOT set global brand_html — that stamped "Label Creator" on every website
 # page (including Consignor employee/consignor portals). Brand only on LC routes.
-update_website_context = "label_creator.website_context.update_website_context"
+update_website_context = "retail_labels.website_context.update_website_context"
 
 # Add custom route to website sidebar
 # This adds the Label Creator link to the sidebar without creating a Web Page
@@ -34,15 +34,15 @@ website_route_rules = [
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/label_creator/css/label_creator.css"
-# app_include_js = "/assets/label_creator/js/label_creator.js"
+# app_include_css = "/assets/retail_labels/css/retail_labels.css"
+# app_include_js = "/assets/retail_labels/js/retail_labels.js"
 
 # include js, css files in header of web template
-# web_include_css = "/assets/label_creator/css/label_creator.css"
-# web_include_js = "/assets/label_creator/js/label_creator.js"
+# web_include_css = "/assets/retail_labels/css/retail_labels.css"
+# web_include_js = "/assets/retail_labels/js/retail_labels.js"
 
 # include custom scss in every website theme (without file extension ".scss")
-# website_theme_scss = "label_creator/public/scss/website"
+# website_theme_scss = "retail_labels/public/scss/website"
 
 # include js, css files in header of web form
 # webform_include_js = {"doctype": "public/js/doctype.js"}
@@ -92,16 +92,16 @@ doctype_list_js = {
 # add methods and filters to jinja environment
 jinja = {
 	"methods": [
-		"label_creator.utils.gift_certificate.get_gift_certificate_qr",
-		"label_creator.utils.gift_certificate.get_gift_certificate_barcode",
+		"retail_labels.utils.gift_certificate.get_gift_certificate_qr",
+		"retail_labels.utils.gift_certificate.get_gift_certificate_barcode",
 	]
 }
 
 # Installation
 # ------------
 
-# before_install = "label_creator.install.before_install"
-after_install = "label_creator.install.install.after_install"
+# before_install = "retail_labels.install.before_install"
+after_install = "retail_labels.install.install.after_install"
 
 # Fixtures
 # --------
@@ -124,14 +124,14 @@ fixtures = [
 # Uninstallation
 # ------------
 
-# before_uninstall = "label_creator.uninstall.before_uninstall"
-# after_uninstall = "label_creator.uninstall.after_uninstall"
+# before_uninstall = "retail_labels.uninstall.before_uninstall"
+# after_uninstall = "retail_labels.uninstall.after_uninstall"
 
 # Desk Notifications
 # -------------------
 # See frappe.core.notifications.get_notification_config
 
-# notification_config = "label_creator.notifications.get_notification_config"
+# notification_config = "retail_labels.notifications.get_notification_config"
 
 # Permissions
 # -----------
@@ -159,7 +159,7 @@ fixtures = [
 
 # Provider activation (e.g. Lightspeed gift card creation) fires when a
 # Gift Certificate is redeemed, not on creation - see
-# label_creator.api.gift_certificate.register_gift_certificate
+# retail_labels.api.gift_certificate.register_gift_certificate
 
 # doc_events = {
 #	"*": {
@@ -174,39 +174,39 @@ fixtures = [
 
 # scheduler_events = {
 #	"all": [
-#		"label_creator.tasks.all"
+#		"retail_labels.tasks.all"
 #	],
 #	"daily": [
-#		"label_creator.tasks.daily"
+#		"retail_labels.tasks.daily"
 #	],
 #	"hourly": [
-#		"label_creator.tasks.hourly"
+#		"retail_labels.tasks.hourly"
 #	],
 #	"weekly": [
-#		"label_creator.tasks.weekly"
+#		"retail_labels.tasks.weekly"
 #	],
 #	"monthly": [
-#		"label_creator.tasks.monthly"
+#		"retail_labels.tasks.monthly"
 #	],
 # }
 
 # Testing
 # -------
 
-# before_tests = "label_creator.install.before_tests"
+# before_tests = "retail_labels.install.before_tests"
 
 # Overriding Methods
 # ------------------------------
 #
 # override_whitelisted_methods = {
-#	"frappe.desk.doctype.event.event.get_events": "label_creator.event.get_events"
+#	"frappe.desk.doctype.event.event.get_events": "retail_labels.event.get_events"
 # }
 #
 # each overriding function accepts a `data` argument;
 # generated from the base implementation of the doctype dashboard,
 # along with any modifications made in other Frappe apps
 # override_doctype_dashboards = {
-#	"Task": "label_creator.task.get_dashboard_data"
+#	"Task": "retail_labels.task.get_dashboard_data"
 # }
 
 # exempt linked doctypes from being automatically cancelled
@@ -239,5 +239,5 @@ fixtures = [
 # --------------------------------
 
 # auth_hooks = [
-#	"label_creator.auth.validate"
+#	"retail_labels.auth.validate"
 # ]
