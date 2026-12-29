@@ -32,7 +32,7 @@
                 <div class="card-body">
                     <h5 class="card-title">Upload CSV Files</h5>
 
-                    <div class="upload-area p-4 text-center border rounded" style="border-style: dashed !important; background-color: #f8f9fa;">
+                    <div class="upload-area p-4 text-center border rounded" style="border-style: dashed !important; background-color: var(--subtle-fg);">
                         <input type="file" id="fileInput" multiple accept=".csv,.txt,text/csv,text/plain" style="display: none;">
                         <label for="fileInput" style="cursor: pointer; margin: 0;">
                             <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="bi bi-cloud-upload mb-3" viewBox="0 0 16 16">
@@ -97,7 +97,7 @@
                     <div class="row mb-3" id="singleLabelPreviewSection" style="display: none;">
                         <div class="col-md-12">
                             <div class="d-flex align-items-center gap-3">
-                                <div id="singleLabelPreview" class="text-center" style="border: 1px solid #ddd; border-radius: 4px; padding: 10px; background-color: #f8f9fa; min-width: 120px; min-height: 120px; display: flex; align-items: center; justify-content: center;">
+                                <div id="singleLabelPreview" class="text-center" style="border: 1px solid var(--border-color); border-radius: 4px; padding: 10px; background-color: var(--subtle-fg); min-width: 120px; min-height: 120px; display: flex; align-items: center; justify-content: center;">
                                     <div class="text-muted">Loading...</div>
                                 </div>
                                 <div>
@@ -233,28 +233,29 @@
     transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
 #cg-labels-app .upload-area:hover {
-    background-color: #e9ecef !important;
+    background-color: var(--fg-hover-color) !important;
 }
 #cg-labels-app .upload-area.drag-over {
-    background-color: #dbeafe !important;
-    border-color: #0d6efd !important;
+    background-color: var(--bg-blue) !important;
+    border-color: var(--blue-500) !important;
     box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.25);
 }
 #cg-labels-app #itemSearchResults .list-group-item {
     cursor: pointer;
 }
 #cg-labels-app #itemSearchResults .list-group-item:hover {
-    background-color: #e9ecef;
+    background-color: var(--fg-hover-color);
 }
 #cg-labels-app .card {
     box-shadow: 0 1px 3px rgba(0,0,0,0.12);
-    border: 1px solid #e8e9ea;
+    border: 1px solid var(--border-color);
 }
 
-/* Editable input styling */
+/* Editable input styling: theme control colours so the fields stay readable in dark mode. */
 #cg-labels-app .price-input, #cg-labels-app .quantity-input {
-    background-color: white !important;
-    border: 1px solid black !important;
+    background-color: var(--control-bg) !important;
+    color: var(--text-color);
+    border: 1px solid var(--dark-border-color) !important;
     border-radius: 3px;
     padding: 4px 8px;
 }
@@ -320,12 +321,12 @@
 #cg-labels-app #pagePreviewContent img {
     max-width: 100%;
     height: auto;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border-color);
     border-radius: 4px;
 }
 
 #cg-labels-app #pagePreviewContent .error-state {
-    color: #dc3545;
+    color: var(--text-on-red);
     padding: 20px;
 }
 
@@ -1402,7 +1403,7 @@ function loadSingleLabelPreview(index, sku, productName, price) {
                     var img = document.createElement('img');
                     img.style.maxWidth = '80px';
                     img.style.maxHeight = '80px';
-                    img.style.border = '1px solid #ddd';
+                    img.style.border = '1px solid var(--border-color)';
                     img.style.borderRadius = '4px';
                     img.alt = 'Label Preview';
                     img.src = 'data:image/png;base64,' + response.message.image_data;

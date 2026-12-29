@@ -9,11 +9,12 @@
         display: none !important;
     }
 
+    /* Colours and font come from the site's Website Theme, in light and dark mode. */
     body {
-        background-color: #f4f6f8 !important;
+        background-color: var(--bg-color) !important;
         margin: 0;
         padding: 0;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-family: var(--font-stack);
     }
 
     .clean-wrapper {
@@ -26,7 +27,9 @@
     }
 
     .card-box {
-        background: #ffffff;
+        background: var(--card-bg);
+        color: var(--text-color);
+        border: 1px solid var(--border-color);
         border-radius: 16px;
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
         padding: 2.5rem 2rem;
