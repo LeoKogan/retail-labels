@@ -48,7 +48,7 @@ def execute():
 		"social_url": "https://instagram.com/yourstore",
 		"social_follow_text": "Follow us!",
 		"social_qr_size_mm": 10,
-		"provider": "Lightspeed",
+		"provider": "External POS",
 	})
 	doc.insert(ignore_permissions=True)
 	frappe.db.commit()
