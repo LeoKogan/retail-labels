@@ -126,7 +126,7 @@ def _lightspeed_versioned_base_url(row, base_url):
 		if not LIGHTSPEED_API_VERSION_RE.match(api_version):
 			frappe.throw(
 				_(
-					"Lightspeed API Version in Custom API Settings is not a recognized "
+					"External POS API Version in Custom API Settings is not a recognized "
 					"version (expected e.g. 2026-07 or 2.0) - got {0}."
 				).format(api_version)
 			)
@@ -135,9 +135,9 @@ def _lightspeed_versioned_base_url(row, base_url):
 	if not LIGHTSPEED_VERSIONED_BASE_URL_RE.search(base_url):
 		frappe.throw(
 			_(
-				"Lightspeed Base URL in Custom API Settings is missing its API version "
+				"External POS Base URL in Custom API Settings is missing its API version "
 				"segment (e.g. .../api/2026-07 or .../api/2.0) - got {0}. Without it, "
-				"every request 404s against Lightspeed. Either set API Version on the "
+				"every request 404s against the External POS. Either set API Version on the "
 				"row, or add the version segment to Base URL, and try again."
 			).format(base_url)
 		)
@@ -186,7 +186,7 @@ def _create_lightspeed_gift_card(base_url, headers, doc):
 	# failure so it surfaces below rather than silently reporting success.
 	if not (gift_card.get("id") or gift_card.get("number")):
 		frappe.throw(
-			_("Lightspeed did not confirm creation of gift card {0}.").format(doc.certificate_code)
+			_("External POS did not confirm creation of gift card {0}.").format(doc.certificate_code)
 		)
 
 	return gift_card
@@ -218,7 +218,7 @@ def _create_lightspeed_customer(base_url, headers, doc):
 	response = make_post_request(url, json=payload, headers=headers)
 	customer = _unwrap_lightspeed_object(response)
 	if not customer.get("id"):
-		frappe.throw(_("Lightspeed did not return a customer ID after creation."))
+		frappe.throw(_("External POS did not return a customer ID after creation."))
 	return customer
 
 
@@ -244,15 +244,15 @@ def _update_lightspeed_customer(base_url, headers, customer_id, doc):
 	response = make_request("PUT", url, json=payload, headers=headers)
 	customer = _unwrap_lightspeed_object(response)
 	if not customer.get("id"):
-		frappe.throw(_("Lightspeed did not confirm the customer update for {0}.").format(customer_id))
+		frappe.throw(_("External POS did not confirm the customer update for {0}.").format(customer_id))
 	return customer
 
 
 def _link_lightspeed_customer(base_url, headers, doc, context):
 	"""
 	Call 2 of 2: find or create the redeemer's Lightspeed customer, and
-	record the link on their ERPNext Customer record (custom_lightspeed_id /
-	custom_lightspeed_customer_code) so this and future redemptions reuse the same
+	record the link on their ERPNext Customer record (custom_external_id /
+	custom_external_customer_code) so this and future redemptions reuse the same
 	Lightspeed customer instead of creating duplicates. A confirmed link is
 	what "Linked" means for this certificate.
 
@@ -264,7 +264,7 @@ def _link_lightspeed_customer(base_url, headers, doc, context):
 	customer_doc = frappe.get_doc("Customer", doc.redeemed_by)
 	context["erpnext_customer"] = customer_doc.name
 
-	if customer_doc.get("custom_lightspeed_id"):
+	if customer_doc.get("custom_external_id"):
 		context["lightspeed_customer_lookup"] = "already linked on Customer record"
 	else:
 		found = _find_lightspeed_customer(base_url, headers, doc.email)
@@ -281,18 +281,18 @@ def _link_lightspeed_customer(base_url, headers, doc, context):
 
 		context["lightspeed_customer_response"] = lightspeed_customer
 
-		customer_doc.db_set("custom_lightspeed_id", lightspeed_customer.get("id"), commit=True)
+		customer_doc.db_set("custom_external_id", lightspeed_customer.get("id"), commit=True)
 		customer_doc.db_set(
-			"custom_lightspeed_customer_code", lightspeed_customer.get("customer_code"), commit=True
+			"custom_external_customer_code", lightspeed_customer.get("customer_code"), commit=True
 		)
 
-	context["lightspeed_customer_id"] = customer_doc.get("custom_lightspeed_id")
-	context["lightspeed_customer_code"] = customer_doc.get("custom_lightspeed_customer_code")
+	context["lightspeed_customer_id"] = customer_doc.get("custom_external_id")
+	context["external_customer_code"] = customer_doc.get("custom_external_customer_code")
 
 	# Mirror the link onto the certificate itself so it's visible on the
 	# Gift Certificate form, not just on the linked Customer record.
 	doc.db_set(
-		"lightspeed_customer_code", customer_doc.get("custom_lightspeed_customer_code"), commit=True
+		"external_customer_code", customer_doc.get("custom_external_customer_code"), commit=True
 	)
 
 	return customer_doc
@@ -355,7 +355,7 @@ def _activate_lightspeed(doc):
 		token, base_url = get_provider_credentials("Lightspeed")
 		if not token or not base_url:
 			frappe.throw(
-				_("Lightspeed credentials not found. Please configure them in Custom API Settings.")
+				_("External POS credentials not found. Please configure them in Custom API Settings.")
 			)
 
 		headers = {
@@ -398,9 +398,9 @@ def _activate_lightspeed(doc):
 		context["error"] = str(e)
 		_console_log(f"Activation FAILED for {doc.certificate_code}", context)
 		frappe.log_error(
-			title="Lightspeed gift card activation failed",
+			title="External POS gift card activation failed",
 			message=_(
-				"Could not activate gift certificate {0} in Lightspeed - the customer needs to be\n"
+				"Could not activate gift certificate {0} in External POS - the customer needs to be\n"
 				"told to reach out, and this needs to be finished manually.\n\n{1}\n\nError: {2}\n\n{3}"
 			).format(doc.certificate_code, frappe.as_json(context, indent=2), e, frappe.get_traceback()),
 		)
@@ -419,7 +419,7 @@ def _activate_lightspeed(doc):
 		_upsert_gift_card(doc, gift_card, customer_doc)
 
 		frappe.msgprint(
-			_("Gift Card <b>{0}</b> successfully created in Lightspeed (Balance: {1}, Customer ID: {2})").format(
+			_("Gift Card <b>{0}</b> successfully created in External POS (Balance: {1}, Customer ID: {2})").format(
 				doc.certificate_code, gift_card.get("balance", doc.amount), context.get("lightspeed_customer_id")
 			),
 			indicator="green",
@@ -430,15 +430,15 @@ def _activate_lightspeed(doc):
 		context["error"] = str(e)
 		_console_log(f"Customer link FAILED for {doc.certificate_code} (gift card was created OK)", context)
 		frappe.log_error(
-			title="Lightspeed customer link failed - finish manually",
+			title="External POS customer link failed - finish manually",
 			message=_(
-				"Gift card {0} was created successfully in Lightspeed, but linking the redeemer's\n"
-				"Lightspeed customer failed. The customer was NOT told about this - the gift card is\n"
-				"usable. Use this to link the customer manually in Lightspeed:\n\n{1}\n\nError: {2}\n\n{3}"
+				"Gift card {0} was created successfully in External POS, but linking the redeemer's\n"
+				"External POS customer failed. The customer was NOT told about this - the gift card is\n"
+				"usable. Use this to link the customer manually in External POS:\n\n{1}\n\nError: {2}\n\n{3}"
 			).format(doc.certificate_code, frappe.as_json(context, indent=2), e, frappe.get_traceback()),
 		)
 		frappe.msgprint(
-			_("Gift Card <b>{0}</b> created in Lightspeed, but linking the customer failed - see Error Log.").format(
+			_("Gift Card <b>{0}</b> created in External POS, but linking the customer failed - see Error Log.").format(
 				doc.certificate_code
 			),
 			indicator="orange",
@@ -450,5 +450,7 @@ def _activate_lightspeed(doc):
 
 # Register new providers here as they come online, e.g. "Square": _activate_square
 PROVIDER_HANDLERS = {
+	"External POS": _activate_lightspeed,
+	# Types saved before the provider option was renamed still say "Lightspeed".
 	"Lightspeed": _activate_lightspeed,
 }

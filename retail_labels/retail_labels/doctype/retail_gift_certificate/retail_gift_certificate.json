@@ -23,7 +23,7 @@
   "phone_number",
   "redeem_date",
   "redeemed_by",
-  "lightspeed_customer_code"
+  "external_customer_code"
  ],
  "fields": [
   {
@@ -140,11 +140,11 @@
    "read_only": 1
   },
   {
-   "fieldname": "lightspeed_customer_code",
+   "fieldname": "external_customer_code",
    "fieldtype": "Data",
-   "label": "Lightspeed Customer Code",
+   "label": "External POS Customer Code",
    "in_list_view": 1,
-   "description": "Set automatically once the redeemer has been found or created as a customer in Lightspeed and linked (see Status: Linked). If automatic activation/linking failed, staff can look up or create the customer in Lightspeed directly and paste their Customer Code here to finish the link manually."
+   "description": "Set automatically once the redeemer has been found or created as a customer in External POS and linked (see Status: Linked). If automatic activation/linking failed, staff can look up or create the customer in External POS directly and paste their Customer Code here to finish the link manually."
   }
  ],
  "index_web_pages_for_search": 1,

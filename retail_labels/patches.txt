@@ -1,4 +1,5 @@
 [pre_model_sync]
+retail_labels.patches.rename_lightspeed_fields
 retail_labels.patches.create_default_label_types
 retail_labels.patches.update_label_types_with_sample_fields
 retail_labels.patches.update_qr_code_size_fields

@@ -420,7 +420,7 @@
    "fieldname": "provider",
    "fieldtype": "Select",
    "label": "Activation Provider",
-   "options": "None\nLightspeed",
+   "options": "None\nExternal POS",
    "default": "None",
    "description": "When set, redeeming a Gift Certificate of this type (via the public redemption page) automatically creates a matching gift card with this POS/e-commerce provider. Credentials are read from Custom API Settings (service name must match this value). Choose \"None\" to skip automatic activation."
   }
