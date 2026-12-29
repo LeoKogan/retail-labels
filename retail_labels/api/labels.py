@@ -1,5 +1,6 @@
 import frappe
 from frappe import _
+from retail_labels.access import check_label_access
 import os
 import csv
 import json
@@ -133,6 +134,7 @@ def upload_and_process(files_json):
 	Process uploaded CSV files and return product data.
 	Invalid files are skipped so a mixed batch can still succeed.
 	"""
+	check_label_access()
 	try:
 		files_data = json.loads(files_json)
 		if not isinstance(files_data, list):
@@ -272,6 +274,7 @@ def _item_to_label_row(item_code, quantity=1):
 @frappe.whitelist(allow_guest=False)
 def search_items(query=None, limit=20):
 	"""Search Items by item code (SKU), name, or barcode for the label page."""
+	check_label_access()
 	try:
 		query = (query or "").strip()
 		if not query:
@@ -346,6 +349,7 @@ def search_items(query=None, limit=20):
 @frappe.whitelist(allow_guest=False)
 def get_items_for_labels(item_codes=None, item_codes_json=None):
 	"""Load selected Items for the label page (Item list Print Labels action)."""
+	check_label_access()
 	try:
 		codes = []
 		if item_codes_json:
@@ -408,6 +412,7 @@ def generate_labels(label_type, processed_content_json):
     """
     Generate PDF labels and return file path
     """
+    check_label_access()
     try:
         from retail_labels.utils.label_generator import create_labels_pdf
 
@@ -442,6 +447,7 @@ def get_label_types():
     """
     Get available label types from DocType
     """
+    check_label_access()
     try:
         # Get all Label Type documents
         label_types_list = frappe.get_all(
@@ -523,6 +529,7 @@ def preview_single_label(label_type, sku, product_name, price):
     Used for showing individual product label previews in the Label Creator UI
     Uses the same draw_label function as actual label generation
     """
+    check_label_access()
     try:
         import io
         import base64
@@ -644,6 +651,7 @@ def preview_label(label_type_name=None, label_type_config_json=None):
     Can accept either label_type_name OR label_type_config_json for backwards compatibility
     Uses the same draw_label function as actual label generation
     """
+    check_label_access()
     try:
         import io
         import base64

@@ -744,7 +744,9 @@ def create_labels_pdf(labels_data, label_type):
         output_dir = os.path.join(site_path, 'public', 'files', 'label_creator')
         os.makedirs(output_dir, exist_ok=True)
 
-        output_path = os.path.join(output_dir, f"{current_date}_{file_name}.pdf")
+        # The folder is public, so the name must not be guessable. It also keeps two people
+        # who print on the same day from overwriting each other's file.
+        output_path = os.path.join(output_dir, f"{current_date}_{file_name}_{frappe.generate_hash(length=16)}.pdf")
 
         # QR codes directory
         qr_dir = os.path.join(site_path, 'public', 'files', 'label_creator', 'qr_codes')
