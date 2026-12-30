@@ -1,0 +1,10 @@
+[pre_model_sync]
+retail_labels.patches.rename_lightspeed_fields
+retail_labels.patches.create_default_label_types
+retail_labels.patches.update_label_types_with_sample_fields
+retail_labels.patches.update_qr_code_size_fields
+retail_labels.patches.add_barcode_type_to_label_types
+
+[post_model_sync]
+retail_labels.patches.create_default_gift_certificate_type
+retail_labels.patches.set_page_size_on_gift_certificate_types

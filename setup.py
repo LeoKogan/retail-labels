@@ -1,14 +1,14 @@
 from setuptools import setup, find_packages
 
-# get version from __version__ variable in label_creator/__init__.py
-from label_creator import __version__ as version
+# get version from __version__ variable in retail_labels/__init__.py
+from retail_labels import __version__ as version
 
 setup(
-	name="label_creator",
+	name="retail_labels",
 	version=version,
-	description="Create professional product labels with QR codes for ERPNext",
-	author="Your Company",
-	author_email="info@yourcompany.com",
+	description="Design professional product labels with QR codes for ERPNext",
+	author="Nardo",
+	author_email="leo@nardo.ca",
 	packages=find_packages(),
 	zip_safe=False,
 	include_package_data=True,
