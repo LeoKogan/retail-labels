@@ -9,7 +9,16 @@ import json
 import sys
 import types
 import unittest
+from pathlib import Path
 from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+	sys.path.insert(0, str(ROOT))
+try:
+	from . import ensure_app_on_path
+except ImportError:
+	from retail_labels.tests import ensure_app_on_path
 
 
 class AttrDict(dict):
@@ -176,6 +185,7 @@ def _match_filters(row, filters):
 
 class ConsignorLabelTest(unittest.TestCase):
 	def setUp(self):
+		ensure_app_on_path()
 		self.store = FakeStore()
 		f = types.ModuleType("frappe")
 		f._ = lambda text: text

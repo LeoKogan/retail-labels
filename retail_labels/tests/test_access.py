@@ -10,6 +10,13 @@ from pathlib import Path
 from unittest import mock
 
 APP = Path(__file__).resolve().parents[1]
+ROOT = APP.parent
+if str(ROOT) not in sys.path:
+	sys.path.insert(0, str(ROOT))
+try:
+	from . import ensure_app_on_path
+except ImportError:
+	from retail_labels.tests import ensure_app_on_path
 # These check the rights on the certificate itself, or are public on purpose.
 OTHER_CHECKS = {"print_gift_certificate_pdf", "bulk_print_gift_certificates", "register_gift_certificate"}
 STAFF_ONLY_API = {"get_label_rows_for_doc", "generate_from_items"}
@@ -17,6 +24,7 @@ STAFF_ONLY_API = {"get_label_rows_for_doc", "generate_from_items"}
 
 class AccessTest(unittest.TestCase):
 	def setUp(self):
+		ensure_app_on_path()
 		f = types.ModuleType("frappe")
 		f._ = lambda text: text
 		f.PermissionError = PermissionError
