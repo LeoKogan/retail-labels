@@ -12,6 +12,7 @@ from unittest import mock
 APP = Path(__file__).resolve().parents[1]
 # These check the rights on the certificate itself, or are public on purpose.
 OTHER_CHECKS = {"print_gift_certificate_pdf", "bulk_print_gift_certificates", "register_gift_certificate"}
+STAFF_ONLY_API = {"get_label_rows_for_doc", "generate_from_items"}
 
 
 class AccessTest(unittest.TestCase):
@@ -31,13 +32,31 @@ class AccessTest(unittest.TestCase):
 		self.f.get_roles = lambda user: [*roles, "All", "Guest"]
 		return self.access.can_print_labels()
 
-	def test_staff_only(self):
+	def test_staff_and_consignors(self):
 		for role in ("Employee", "Store Associate", "Consignor Manager", "Stock User"):
 			self.assertTrue(self.allowed(role), role)
-		for role in ("Consignor", "Customer", "Supplier"):
+			self.assertTrue(self.access.is_staff_label_user(), role)
+		for role in ("Consignor", "Consignor User"):
+			self.assertTrue(self.allowed(role), role)
+			self.assertTrue(self.access.is_consignor_label_user(), role)
+			self.assertFalse(self.access.is_staff_label_user(), role)
+		for role in ("Customer", "Supplier"):
 			self.assertFalse(self.allowed(role), role)
+		self.f.session.user = "Guest"
+		self.assertFalse(self.access.can_print_labels())
+		self.f.session.user = "someone@example.com"
+		self.f.get_roles = lambda user: ["Customer", "All", "Guest"]
 		with self.assertRaises(PermissionError):
 			self.access.check_label_access()
+		self.f.get_roles = lambda user: ["Consignor", "All", "Guest"]
+		self.access.check_label_access()
+		with self.assertRaises(PermissionError):
+			self.access.check_staff_label_access()
+
+	def test_staff_keep_full_access_when_they_also_have_consignor_role(self):
+		self.assertTrue(self.allowed("Store Manager", "Consignor"))
+		self.assertTrue(self.access.is_staff_label_user())
+		self.assertFalse(self.access.is_consignor_label_user())
 
 	def test_every_api_method_checks_first(self):
 		for path in (APP / "api").glob("*.py"):
@@ -46,7 +65,12 @@ class AccessTest(unittest.TestCase):
 					continue
 				if any("whitelist" in ast.unparse(d) for d in node.decorator_list):
 					first = node.body[1] if ast.get_docstring(node) else node.body[0]
-					self.assertEqual(ast.unparse(first), "check_label_access()", node.name)
+					expected = (
+						"check_staff_label_access()"
+						if node.name in STAFF_ONLY_API
+						else "check_label_access()"
+					)
+					self.assertEqual(ast.unparse(first), expected, node.name)
 
 
 if __name__ == "__main__":
