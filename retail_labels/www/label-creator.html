@@ -10,10 +10,15 @@
     <div class="row">
         <div class="col-md-12">
             <h1 class="mb-4">Label Creator</h1>
+            {% if is_consignor %}
+            <p class="text-muted">Print labels for your own consignment products. <a href="/consignor/home">Back to consignor portal</a></p>
+            {% else %}
             <p class="text-muted">Upload CSV files or add products from ERPNext to generate labels</p>
+            {% endif %}
         </div>
     </div>
 
+    {% if not is_consignor %}
     <div class="row mt-2 mb-3">
         <div class="col-md-12">
             <a href="#" id="downloadTemplateLink" class="text-primary" style="text-decoration: none;">
@@ -25,11 +30,13 @@
             </a>
         </div>
     </div>
+    {% endif %}
 
     <div class="row">
         <div class="col-md-12">
             <div class="card">
                 <div class="card-body">
+                    {% if not is_consignor %}
                     <h5 class="card-title">Upload CSV Files</h5>
 
                     <div class="upload-area p-4 text-center border rounded" style="border-style: dashed !important; background-color: var(--subtle-fg);">
@@ -50,10 +57,16 @@
                         Process Files
                     </button>
                     <div id="rejectedFiles" class="alert alert-warning mt-3" style="display: none;"></div>
+                    {% endif %}
 
-                    <div class="mt-4 pt-3 border-top">
+                    <div class="{% if is_consignor %}{% else %}mt-4 pt-3 border-top{% endif %}">
+                        {% if is_consignor %}
+                        <h5 class="card-title">Your products</h5>
+                        <p class="text-muted mb-2">Search by SKU, product name, or barcode. Only your consignment products are listed. Prices are the retail prices on your products.</p>
+                        {% else %}
                         <h5 class="card-title">Add products from ERPNext</h5>
                         <p class="text-muted mb-2">Search by SKU, product name, or barcode. Press Enter to add an exact match — a barcode scanner works the same way. Prices use the default selling price list (the retail price that matches <code>display_price</code> / <code>retail_price</code> on a CSV).</p>
+                        {% endif %}
                         <div class="d-flex gap-2">
                             <input type="text" id="itemSearch" class="form-control" placeholder="SKU, name, or barcode" autocomplete="off">
                             <button type="button" id="itemSearchBtn" class="btn btn-outline-primary">Search</button>
@@ -414,6 +427,9 @@ footer .subscribe-footer,
 </style>
 {% endblock %}
 
+<script>
+window.LABEL_CREATOR_CONSIGNOR = {% if is_consignor %}true{% else %}false{% endif %};
+</script>
 {% raw %}
 <script>
 let processedContent = [];
@@ -707,7 +723,7 @@ const fileInput = document.getElementById('fileInput');
 const uploadBtn = document.getElementById('uploadBtn');
 const fileList = document.getElementById('fileList');
 const uploadArea = document.querySelector('.upload-area');
-const rejectedFilesBox = document.getElementById('rejectedFiles');
+const rejectedFilesBox = document.getElementById('rejectedFiles') || { style: {}, innerHTML: '', textContent: '', appendChild: function() {} };
 
 let selectedFiles = [];
 let csvItems = [];
@@ -1024,6 +1040,7 @@ function sendFilesToServer(filesData, readErrors) {
 }
 
 // Drag and drop — preventDefault so the browser does not navigate to the file
+if (uploadArea) {
 ['dragenter', 'dragover'].forEach(function(eventName) {
     uploadArea.addEventListener(eventName, function(e) {
         e.preventDefault();
@@ -1047,6 +1064,7 @@ uploadArea.addEventListener('drop', function(e) {
     uploadArea.classList.remove('drag-over');
     addFiles(e.dataTransfer && e.dataTransfer.files);
 });
+}
 
 document.addEventListener('dragover', function(e) {
     e.preventDefault();
@@ -1055,10 +1073,12 @@ document.addEventListener('drop', function(e) {
     e.preventDefault();
 });
 
+if (fileInput) {
 fileInput.addEventListener('change', function() {
     addFiles(this.files);
     this.value = '';
 });
+}
 
 if (uploadBtn) {
     uploadBtn.addEventListener('click', function() {
@@ -1240,6 +1260,22 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
     preloadItemsFromQuery();
+    if (window.LABEL_CREATOR_CONSIGNOR) {
+        frappe.call({
+            method: 'retail_labels.api.labels.search_items',
+            args: { query: '', limit: 50 },
+            callback: function(response) {
+                if (response && response.message && response.message.success) {
+                    renderSearchResults(response.message.items || []);
+                    if ((response.message.items || []).length) {
+                        setSearchStatus((response.message.items || []).length + ' of your product(s). Click one to add it.');
+                    } else {
+                        setSearchStatus('No products found for your consignor account.');
+                    }
+                }
+            }
+        });
+    }
 });
 
 
@@ -1301,6 +1337,9 @@ function displayPreview(content, totalLabels) {
         priceInput.step = '0.05';
         priceInput.min = '0';
         priceInput.style.maxWidth = '100px';
+        if (window.LABEL_CREATOR_CONSIGNOR) {
+            priceInput.readOnly = true;
+        }
 
         priceGroup.appendChild(dollarSign);
         priceGroup.appendChild(priceInput);

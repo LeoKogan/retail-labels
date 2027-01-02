@@ -17,7 +17,7 @@ from datetime import datetime
 import frappe
 from frappe import _
 
-from retail_labels.access import check_label_access
+from retail_labels.access import check_staff_label_access
 from retail_labels.api.labels import _item_display_price
 
 # Fallback when neither the user nor the site has a default Label Type.
@@ -147,7 +147,7 @@ def get_label_rows_for_doc(doctype, name):
 	Used by the Print Labels dialog so staff can review and edit quantities
 	before the PDF is generated. Read-only.
 	"""
-	check_label_access()
+	check_staff_label_access()
 	if doctype not in SOURCE_DOCTYPES:
 		frappe.throw(_("Print Labels is not supported for {0}.").format(doctype))
 	if not frappe.has_permission(doctype, "read", doc=name):
@@ -207,7 +207,7 @@ def generate_from_items(items_json, label_type, source=None):
 	a unique name so two users printing at the same time on the same day cannot
 	overwrite each other's PDF.
 	"""
-	check_label_access()
+	check_staff_label_access()
 	from retail_labels.utils.label_generator import create_labels_pdf
 
 	if not label_type or not frappe.db.exists("Retail Label Type", label_type):

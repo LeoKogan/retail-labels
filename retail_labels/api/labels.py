@@ -1,6 +1,13 @@
 import frappe
 from frappe import _
-from retail_labels.access import check_label_access
+from retail_labels.access import (
+	assert_consignor_owns_item,
+	check_label_access,
+	consignor_label_row_from_product,
+	consignor_owned_codes,
+	get_store_consignor_for_user,
+	is_consignor_label_user,
+)
 import os
 import csv
 import json
@@ -128,6 +135,39 @@ def _parse_uploaded_csv(file_data, aggregated_content):
 	return labels_added, skipped_rows, None
 
 
+def _label_type_doc(name):
+	"""Load a Label Type after access is already checked.
+
+	Website consignors cannot read Retail Label Type in Desk, so this uses
+	get_all (layout only: sizes, fonts, sample text). It never returns item,
+	price, cost or supplier data.
+	"""
+	if not name:
+		return None
+	rows = frappe.get_all(
+		"Retail Label Type",
+		filters={"name": name},
+		fields=["*"],
+		limit=1,
+	)
+	return rows[0] if rows else None
+
+
+def _consignor_codes_or_none():
+	if not is_consignor_label_user():
+		return None
+	return consignor_owned_codes(get_store_consignor_for_user())
+
+
+def _code_allowed_for_session(code, owned=None):
+	if owned is None:
+		owned = _consignor_codes_or_none()
+	if owned is None:
+		return True
+	text = (code or "").strip()
+	return bool(text) and (text in owned or text.upper() in owned)
+
+
 @frappe.whitelist(allow_guest=False)
 def upload_and_process(files_json):
 	"""
@@ -135,6 +175,8 @@ def upload_and_process(files_json):
 	Invalid files are skipped so a mixed batch can still succeed.
 	"""
 	check_label_access()
+	if is_consignor_label_user():
+		raise frappe.PermissionError(_("Consignors add products from their own catalogue, not from a CSV file."))
 	try:
 		files_data = json.loads(files_json)
 		if not isinstance(files_data, list):
@@ -252,6 +294,8 @@ def _item_to_label_row(item_code, quantity=1):
 		as_dict=True,
 	)
 	if not item:
+		return consignor_label_row_from_product(item_code, quantity=quantity)
+	if is_consignor_label_user() and not _code_allowed_for_session(item.item_code):
 		return None
 	sku = (item.item_code or "").strip().upper()
 	if not sku:
@@ -277,7 +321,8 @@ def search_items(query=None, limit=20):
 	check_label_access()
 	try:
 		query = (query or "").strip()
-		if not query:
+		owned = _consignor_codes_or_none()
+		if owned is not None and not owned:
 			return {"success": True, "items": []}
 
 		try:
@@ -286,11 +331,24 @@ def search_items(query=None, limit=20):
 			limit = 20
 		limit = max(1, min(limit, 50))
 
+		# Consignors can open their catalogue with an empty search.
+		if not query:
+			if owned is None:
+				return {"success": True, "items": []}
+			items = []
+			for code in sorted(owned)[:limit]:
+				if code != code.upper() and code.upper() in owned:
+					continue
+				row = _item_to_label_row(code, quantity=1)
+				if row:
+					items.append(row)
+			return {"success": True, "items": items}
+
 		matched_codes = []
 		seen = set()
 
 		def add_code(code):
-			if code and code not in seen:
+			if code and code not in seen and _code_allowed_for_session(code, owned):
 				seen.add(code)
 				matched_codes.append(code)
 
@@ -315,9 +373,12 @@ def search_items(query=None, limit=20):
 			["item_code", "like", f"%{query}%"],
 			["item_name", "like", f"%{query}%"],
 		]
+		item_filters = {"disabled": 0}
+		if owned is not None:
+			item_filters["item_code"] = ["in", list(owned) or [""]]
 		for row in frappe.get_all(
 			"Item",
-			filters={"disabled": 0},
+			filters=item_filters,
 			or_filters=or_filters,
 			fields=["item_code"],
 			limit=limit,
@@ -334,6 +395,22 @@ def search_items(query=None, limit=20):
 				if frappe.db.exists("Item", {"item_code": row.parent, "disabled": 0}):
 					add_code(row.parent)
 
+		if owned is not None and frappe.db.exists("DocType", "Consignor Product"):
+			consignor = get_store_consignor_for_user()
+			if consignor:
+				for row in frappe.get_all(
+					"Consignor Product",
+					filters={"email_id": consignor},
+					or_filters=[
+						["product_sku", "like", f"%{query}%"],
+						["product_name", "like", f"%{query}%"],
+						["name", "like", f"%{query}%"],
+					],
+					fields=["item", "product_sku", "name"],
+					limit=limit,
+				):
+					add_code(row.item or row.product_sku or row.name)
+
 		items = []
 		for code in matched_codes[:limit]:
 			row = _item_to_label_row(code, quantity=1)
@@ -341,6 +418,8 @@ def search_items(query=None, limit=20):
 				items.append(row)
 
 		return {"success": True, "items": items}
+	except frappe.PermissionError:
+		raise
 	except Exception as e:
 		frappe.log_error(frappe.get_traceback(), "Label Creator Item Search Error")
 		return {"success": False, "message": str(e), "items": []}
@@ -376,6 +455,7 @@ def get_items_for_labels(item_codes=None, item_codes_json=None):
 		rows = []
 		missing = []
 		for code in unique:
+			assert_consignor_owns_item(code)
 			row = _item_to_label_row(code, quantity=1)
 			if row:
 				rows.append(row)
@@ -398,6 +478,8 @@ def get_items_for_labels(item_codes=None, item_codes_json=None):
 			"total_labels": total_labels,
 			"missing": missing,
 		}
+	except frappe.PermissionError:
+		raise
 	except Exception as e:
 		frappe.log_error(frappe.get_traceback(), "Label Creator Get Items Error")
 		return {
@@ -417,6 +499,26 @@ def generate_labels(label_type, processed_content_json):
         from retail_labels.utils.label_generator import create_labels_pdf
 
         processed_content = json.loads(processed_content_json)
+        if is_consignor_label_user():
+            if not isinstance(processed_content, list):
+                raise frappe.PermissionError(_("You can only use your own consignment products."))
+            cleaned = []
+            for entry in processed_content:
+                sku = (entry.get("sku") or entry.get("item_code") or "").strip()
+                assert_consignor_owns_item(sku)
+                row = _item_to_label_row(sku, quantity=entry.get("quantity") or 1)
+                if not row:
+                    raise frappe.PermissionError(_("You can only use your own consignment products."))
+                # Keep the quantity the consignor asked to print. Name and price
+                # come from their product so a crafted request cannot print
+                # another consignor's details.
+                try:
+                    qty = int(entry.get("quantity") or 1)
+                except (TypeError, ValueError):
+                    qty = 1
+                row["quantity"] = max(1, qty)
+                cleaned.append(row)
+            processed_content = cleaned
 
         # Generate PDF
         pdf_path = create_labels_pdf(processed_content, label_type)
@@ -434,6 +536,8 @@ def generate_labels(label_type, processed_content_json):
             "filename": filename
         }
 
+    except frappe.PermissionError:
+        raise
     except Exception as e:
         frappe.log_error(frappe.get_traceback(), "Label Creator Generation Error")
         return {
@@ -543,8 +647,25 @@ def preview_single_label(label_type, sku, product_name, price):
         except ImportError:
             has_pymupdf = False
 
+        # Sample previews use the Label Type's sample SKU. A real product SKU
+        # must belong to the logged-in consignor.
+        sample_sku = None
+        label_type_doc = _label_type_doc(label_type)
+        if not label_type_doc:
+            return {"success": False, "message": "Unknown label type"}
+        sample_sku = (label_type_doc.get("sku_sample") or "SAM-PLE-SKU").strip().upper()
+        requested = (sku or "").strip()
+        if requested and requested.upper() != sample_sku:
+            assert_consignor_owns_item(requested)
+            owned_row = _item_to_label_row(requested, quantity=1)
+            if is_consignor_label_user():
+                if not owned_row:
+                    raise frappe.PermissionError(_("You can only use your own consignment products."))
+                sku = owned_row["sku"]
+                product_name = owned_row["product"]
+                price = owned_row["display_price"]
+
         # Get label type configuration using shared function
-        label_type_doc = frappe.get_doc("Retail Label Type", label_type)
         config = build_config_from_label_type(label_type_doc)
 
         # Get label dimensions
@@ -634,6 +755,8 @@ def preview_single_label(label_type, sku, product_name, price):
                 "image_type": "pdf"
             }
 
+    except frappe.PermissionError:
+        raise
     except Exception as e:
         error_traceback = frappe.get_traceback()
         frappe.log_error(error_traceback, "Single Label Preview Error")
@@ -667,7 +790,9 @@ def preview_label(label_type_name=None, label_type_config_json=None):
 
         # Get configuration using shared builder if label_type_name provided
         if label_type_name:
-            label_type_doc = frappe.get_doc("Retail Label Type", label_type_name)
+            label_type_doc = _label_type_doc(label_type_name)
+            if not label_type_doc:
+                return {"success": False, "message": "Unknown label type"}
             config = build_config_from_label_type(label_type_doc)
             # Add page layout fields
             config['labels_per_row'] = label_type_doc.labels_per_row
@@ -685,6 +810,8 @@ def preview_label(label_type_name=None, label_type_config_json=None):
                 'display_price': str(label_type_doc.get('price_sample') or 29.99)
             }
         else:
+            if is_consignor_label_user():
+                raise frappe.PermissionError(_("You can only use your own consignment products."))
             # Backwards compatibility: parse JSON config
             config = json.loads(label_type_config_json)
             sample_data = {
@@ -817,6 +944,8 @@ def preview_label(label_type_name=None, label_type_config_json=None):
                 "message": "Preview generated (install PyMuPDF for image preview)"
             }
 
+    except frappe.PermissionError:
+        raise
     except Exception as e:
         frappe.log_error(frappe.get_traceback(), "Label Preview Error")
         return {
